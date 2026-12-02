@@ -1,0 +1,178 @@
+%=========================================================================
+%  GENERATIONAL IMPROVEMENT OR EXTERNAL ANOMALY? — English version
+%  Translated from the Spanish original (es/analisis_unam_2026.tex).
+%  Compile with pdfLaTeX.
+%=========================================================================
+\documentclass[11pt,a4paper]{article}
+
+% ---- Essential packages ----
+\usepackage[utf8]{inputenc}      % direct accents in the source
+\usepackage[T1]{fontenc}         % correct output encoding
+\usepackage[english]{babel}      % English typographic rules
+\usepackage{amsmath,amssymb}     % math: \sum, \log, equations
+\usepackage{graphicx}            % insert figures
+\usepackage{booktabs}            % professional tables (\toprule, \midrule)
+\usepackage{siunitx}             % align numbers on the decimal point
+\usepackage[hidelinks]{hyperref} % clickable links and references
+\usepackage{caption}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+% ---- Metadata ----
+\title{\textbf{Generational Improvement or External Anomaly? Distributional Evidence on the Rise in Atypical Scores in the UNAM 2026 Admission Exam}}
+\author{Emmanuel Ramírez Souza}
+\date{November 4, 2026}
+
+\begin{document}
+\maketitle
+
+%-------------------------------------------------------------------------
+\begin{abstract}
+In 2026 UNAM administered its undergraduate admission exam online for the first time, and the published results showed an unusual increase in high scores compared with previous years. This paper examines whether that change is consistent with the exam's historical variation or constitutes an atypical deviation, and what explains it. Using open data from the DGAE (more than 870 thousand test-takers, 2021--2026), the 2026 distribution of correct answers was compared against the 2021--2025 historical baseline using the Kullback--Leibler divergence and the Kolmogorov--Smirnov test, contrasting both metrics with the normal year-to-year variation. The 2026 KL divergence reached 0.339 nats, between 80 and 160 times the historical variation, and the KS D statistic was 0.293, results that were consistent across all four knowledge areas. The analysis of the shape of the distribution ---a low-to-mid section almost identical to the historical one and a second population emerging at high scores--- suggests, without proving it, a factor external to applicants' performance rather than a generational improvement.
+\end{abstract}
+
+%-------------------------------------------------------------------------
+\section{Introduction}
+The National Autonomous University of Mexico (UNAM) administered its admission exam from May 23 to June 10 this year in an online format never before tested by the institution. For this exam, security measures and a restricted browser were put in place to prevent applicants from cheating. On July 17, results were published that show a change in the distribution of scores. This paper presents an analysis comparing those distributions.
+
+The following question is posed: does the increase in scores follow the historical pattern, or do the statistical tests, KL divergence and the KS test, detect drastic deviations? If so: can an abrupt change in the distributions be explained as a generational improvement, or is there a factor external to applicants' performance?
+
+This paper focuses on analyzing how and to what extent the distributions diverge from those of previous years. It works with open data and a reproducible model that serves as a real statistical project useful to the student community.
+
+%-------------------------------------------------------------------------
+\section{Theoretical framework and mathematical foundations}
+
+\subsection{Kullback--Leibler divergence}
+The KL divergence is applied to measure how much a distribution P (2026 scores) diverges from a distribution Q (historical scores). In this paper, distribution Q is used as the reference, taking previous years as the expected pattern against which 2026 is compared. This is important because the divergence is asymmetric and the value obtained changes if it is computed the other way around. The unit of information used is the nat, which results from working with the natural logarithm.
+\begin{equation}
+    D_{\mathrm{KL}}(P \,\|\, Q) = \sum_{i} P(i) \, \log \frac{P(i)}{Q(i)}
+    \label{eq:kl}
+\end{equation}
+
+\subsection{Kolmogorov--Smirnov test}
+The Kolmogorov--Smirnov test measures the maximum vertical distance between two cumulative distribution functions (CDFs). This method is used to study the maximum distance between the historical, or reference, distribution and the 2026 distribution. The null hypothesis states that the population distributions of both samples are equal. The computed p-value is extremely sensitive to sample size, and with a sample as large as the one in this study it becomes 0 for practically any change, so the ability to distinguish between a trivial difference and an important one is lost. The D statistic is used as the effect size because it measures the gap regardless of sample size. Since it yields a value between 0 and 1, that distance can be quantified.
+\begin{equation}
+    D = \sup_{x} \, \lvert F_{1}(x) - F_{2}(x) \rvert
+    \label{eq:ks}
+\end{equation}
+
+%-------------------------------------------------------------------------
+\section{Data and methods}
+
+\subsection{Data source and description}
+The data come from the GitHub repository ``ResultadosUNAM---data'', which was built by web-scraping the public results pages of UNAM's Dirección General de Administración Escolar (DGAE) for the 4 knowledge areas, years 2021 to 2026. The database has 1{,}027{,}716 rows and 7 columns. These include, as a quantitative variable, the number of correct answers (range 0 to 120); and as qualitative variables, the application number (unique identifier), the admission status (S, N, C, null), the area (categorical, coded 1 to 4), the degree program and the campus. The year variable (2021 to 2026) is classified as a temporal grouping variable.
+
+\subsection{Cleaning and inclusion criteria}
+The first step is counting null values: there are 153{,}694 nulls in ``aciertos'' (correct answers) and 789{,}555 in ``acreditado'' (admission status). Null values in the ``aciertos'' variable, which correspond to people who did not take the exam, are removed, as are values equal to 0 due to other causes; this leaves a total of 874{,}022 rows. Nulls in the ``acreditado'' variable are neither removed nor imputed, because the variable groups everyone who took the exam but was not selected; the N and C values are applicants with no recorded scores. Removing them would lose 90.0\,\% of the 874{,}022 rows, and the distribution would be biased toward high values by including only the S (admitted) applicants, whose mean is 29 points above the overall mean.
+
+\subsection{Computation procedure}
+Both the 2026 scores and the historical scores are converted into histograms with 1 bin per correct answer, and dividing by the total number of observations yields probability distributions (Q and P); a smoothing constant $\varepsilon = 10^{-9}$ is added to avoid $\log(0)$ in bins with no observations.
+
+Distribution Q covers the 2021--2025 historical scores and distribution P covers the 2026 scores. The divergence $D_{KL}(P\|Q)$ compares distribution P against Q.
+
+The $D_{KL}(P\|Q)$ value is contrasted with the $D_{KL}$ values obtained by comparing the historical years with one another, to establish a ``normal'' magnitude. In parallel, the D statistic of the KS test is computed in the same order and with the same logic.
+
+%-------------------------------------------------------------------------
+\section{Results}
+
+\subsection{Descriptive statistics and distribution shape}
+The 2021--2025 historical data have similar distributions, with stable mean, median, skewness and kurtosis values. The 2026 data break this pattern (Figure~\ref{fig:dist}): the median increases by 19 points, skewness falls from $\approx 0.8$ to $\approx 0$ and kurtosis from $\approx 0$ to $\approx -1.1$ (Table~\ref{tab:shape}).
+
+\begin{table}[ht]
+    \centering
+    \caption{Distribution metrics by year, 2021 to 2026}
+    \begin{tabular}{ccccc}
+        \toprule
+        Year & Skewness & Kurtosis & Mean & Median \\
+        \midrule
+        2021 & 0.813 & 0.158 & 56.09 & 52.0 \\
+        2022 & 0.838 & 0.218 & 54.90 & 51.0 \\
+        2023 & 0.764 & -0.009 & 56.10 & 52.0 \\
+        2024 & 0.779 & -0.048 & 56.05 & 52.0 \\
+        2025 & 0.806 & 0.017 & 56.37 & 52.0 \\
+        \midrule
+        2026 & -0.014 & -1.107 & 71.18 & 71.0 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:shape}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{Dist_2021-2025_vs_2026.png}
+    \caption{Score comparison, 2021--2025 vs.\ 2026}
+    \label{fig:dist}
+\end{figure}
+
+\subsection{Overall divergence and historical contrast}
+The 2026 divergence reaches 0.339 nats, exceeding the year-to-year historical variation by a factor of $\approx 80$ to $\approx 160\times$ (Figure~\ref{fig:kl}). Likewise, the D statistic reaches 0.293, and the contrast factor lies between $\approx 10$ and $\approx 30\times$ (Table~\ref{tab:global}).
+
+\begin{table}[ht]
+    \centering
+    \caption{Divergence metrics: 2026 vs.\ historical variation.}
+    \begin{tabular}{lccc}
+        \toprule
+        Metric & 2026 vs.\ historical & Year-to-year range & Factor \\
+        \midrule
+        KL (nats)      & 0.339 & 0.002--0.004 & $\sim$80--160$\times$ \\
+        KS ($D$)       & 0.293 & 0.009--0.031 & $\sim$10--30$\times$ \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:global}
+\end{table}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{KL_contrast.png}
+    \caption{Historical variation of the KL divergence}
+    \label{fig:kl}
+\end{figure}
+
+\subsection{Analysis by area}
+The descriptive statistics broken down by area show a median increase of between 18 and 21 points, with the largest difference in the Biology, Chemistry and Health Sciences area (Figure~\ref{fig:areas}). Both the KL divergence and the KS test rank the areas in the same order: Social Sciences $\rightarrow$ Biology / Chemistry / Health Sciences $\rightarrow$ Physics / Mathematics / Engineering $\rightarrow$ Humanities / Arts. The Social Sciences area (the highest of the areas on both metrics) reaches 0.444 nats and a D statistic of 0.324 (Table~\ref{tab:areas}).
+
+\begin{table}[ht]
+    \centering
+    \caption{Variation metrics by area}
+    \begin{tabular}{ccccc}
+        \toprule
+        Area & KL (nats) & KS (D) & Baseline median & 2026 median \\
+        \midrule
+        Social Sciences & 0.444 & 0.324 & 52.0 & 72.0 \\
+        Biology / Chemistry / Health Sciences & 0.389 & 0.307 & 52.0 & 73.0 \\
+        Physics / Mathematics / Engineering & 0.289 & 0.267 & 53.0 & 71.0 \\
+        Humanities / Arts & 0.207 & 0.207 & 53.0 & 71.0 \\
+        \bottomrule
+    \end{tabular}
+    \label{tab:areas}
+\end{table}
+
+%-------------------------------------------------------------------------
+\section{Discussion}
+
+\subsection{Interpretation}
+The results presented in the previous section answer this paper's central question, ``does the increase in scores follow the historical pattern, or do the statistical tests, KL divergence and the KS test, detect drastic deviations?'': the answer is that there are indeed drastic deviations that do not follow the pattern of previous years.
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=\textwidth]{Distribution_by_area.png}
+    \caption{Distributions of correct answers by area}
+    \label{fig:areas}
+\end{figure}
+
+For the second part of the central question, a point worth highlighting is that none of the tests performed can detect the cause of these results. However, consider how the distribution changes: the low-to-mid range of scores remains almost identical to previous years, while a second hump emerges in the high-score range. Because the distribution does not shift uniformly, this suggests, without proving it, an external factor rather than a generational improvement.
+
+\subsection{Limitations}
+This paper has the following limitations:
+\begin{enumerate}
+    \item Third-party data collected by scraping, without auditing its accuracy.
+    \item The KL divergence and the KS test detect the anomaly and its shape, but not causality.
+    \item The analysis is broken down by area; an analysis by degree program and campus would better locate where the anomaly is concentrated.
+    \item The paper does not include the results of the in-person control exam, which are not available as open data.
+\end{enumerate}
+
+%-------------------------------------------------------------------------
+\section{Conclusion}
+The analysis yields a KL divergence of 0.339 nats, $\approx 160\times$ the historical variation, which shows an atypical deviation of the 2026 scores from previous years. The way the data change suggests, without being able to prove it, the intervention of an external factor in the 2026 scores. As a question this paper cannot answer, the following is posed: what external factor or factors caused this anomaly?
+
+\end{document}

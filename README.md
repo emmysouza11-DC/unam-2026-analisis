@@ -27,7 +27,7 @@ In 2026 UNAM ran its undergraduate admission exam **online for the first time**,
 - **Kolmogorov–Smirnov test:** the D statistic is used as an **effect size**, because with ~874K observations the p-value collapses to zero for almost any difference.
 - **Shape analysis:** skewness, kurtosis, median and per-area breakdown.
 
-![Historical KL variation vs. 2026](KL_contraste.png)
+![Historical KL variation vs. 2026](KL_contrast.png)
 
 ## Findings
 
@@ -35,7 +35,7 @@ In 2026 UNAM ran its undergraduate admission exam **online for the first time**,
 2. **It is not a uniform improvement.** The low-to-mid part of the distribution is almost identical to previous years, while a **second population emerges at high scores** (skewness ≈ 0.8 → 0; kurtosis ≈ 0 → −1.1).
 3. **It happens in every area,** ranked identically by KL and KS: Social Sciences (0.444 nats) → Biology / Chemistry / Health → Physics / Math / Engineering → Humanities / Arts (0.207 nats).
 
-![Score distributions by knowledge area](Distribuci%C3%B3n_por_area.png)
+![Score distributions by knowledge area](Distribution_by_area.png)
 
 ## Limitations
 
@@ -49,9 +49,10 @@ In 2026 UNAM ran its undergraduate admission exam **online for the first time**,
 | File | Content |
 |---|---|
 | `UNAM.ipynb` | Full analysis: loading, cleaning, descriptive statistics, KL / KS |
-| [`Análisis_puntajes_atípicos_UNAM_.pdf`](An%C3%A1lisis_puntajes_at%C3%ADpicos_UNAM_.pdf) | Research paper (Spanish) with methodology and results |
-| `analisis_unam_2026.tex` | LaTeX source of the paper |
+| [`Atypical_score_analysis_UNAM_2026.pdf`](Atypical_score_analysis_UNAM_2026.pdf) | Research paper with methodology and results |
+| `analysis_unam_2026.tex` | LaTeX source of the paper |
 | `*.png` | Figures used in the paper and this README |
+| [`es/`](es/) | Original Spanish version of the paper (PDF, LaTeX source and figures) |
 
 ## Reproducibility
 
@@ -90,7 +91,7 @@ En 2026 la UNAM aplicó por primera vez su examen de admisión a licenciatura en
 
 **Limitaciones.** Datos de terceros obtenidos por web-scraping; las pruebas detectan la anomalía y su forma, pero no su causa; el análisis es por área y no por carrera-plantel; no incluye el examen presencial de control.
 
-**Reproducibilidad.** Descarga los datos del repositorio fuente, coloca el CSV en la ruta indicada al inicio del notebook `UNAM.ipynb` y ejecuta las celdas en orden. El documento completo está en [`Análisis_puntajes_atípicos_UNAM_.pdf`](An%C3%A1lisis_puntajes_at%C3%ADpicos_UNAM_.pdf).
+**Reproducibilidad.** Descarga los datos del repositorio fuente, coloca el CSV en la ruta indicada al inicio del notebook `UNAM.ipynb` y ejecuta las celdas en orden. El documento completo en español está en [`es/Análisis_puntajes_atípicos_UNAM_.pdf`](es/An%C3%A1lisis_puntajes_at%C3%ADpicos_UNAM_.pdf).
 
 **Fuente de datos:** [agn3si/ResultadosUNAM---data](https://github.com/agn3si/ResultadosUNAM---data). Proyecto independiente, sin afiliación con la UNAM.
 </details>
