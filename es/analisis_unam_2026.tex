@@ -63,7 +63,7 @@ La prueba de Kolmogórov-Smirnov mide la distancia vertical máxima entre dos fu
 Se trabaja con datos del repositorio «ResultadosUNAM---data» de GitHub, los cuales fueron obtenidos por medio de web-scraping de páginas públicas de resultados de la Dirección General de Administración Escolar (DGAE) para las 4 áreas de conocimiento, años 2021 a 2026. Se cuenta con una base de datos con 1{,}027{,}716 filas y 7 columnas. Estas incluyen, como variable cuantitativa, el número de aciertos (rango de 0 a 120); y como variables cualitativas, el folio (identificador único), el estado acreditado (S, N, C, nulo), área (categórica codificada de 1 a 4), la carrera y el plantel. La variable año (2021 a 2026) se clasifica como variable de agrupación temporal.
 
 \subsection{Limpieza y criterios de inclusión}
-Lo primero que se realiza es el conteo de valores nulos, contando con 153{,}694 nulos en «aciertos» y 789{,}555 en «acreditado». Se procede con la eliminación de aciertos nulos en la variable «aciertos» que se dan por gente que no se presentó, y los valores igual a 0 por otras causas; lo que deja un total de 874{,}022 filas. Los nulos de la variable «acreditado» no se eliminan ni se imputan pues la variable agrupa a todos los que presentaron pero no fueron seleccionados, los valores N y C son aspirantes sin puntajes registrados. Al eliminarlos perderíamos el 90.0\,\% de las 874{,}022 que teníamos y la distribución se sesgaría a valores altos al contemplar únicamente a los S (aceptados) que cuentan con una media de 29 puntos por encima de la general.
+Lo primero que se realiza es el conteo de valores nulos, contando con 153{,}694 nulos en «aciertos» y 789{,}555 en «acreditado». Se procede con la eliminación de aciertos nulos en la variable «aciertos» que se dan por gente que no se presentó, y los valores igual a 0 por otras causas; lo que deja un total de 873{,}895 filas. Los nulos de la variable «acreditado» no se eliminan ni se imputan pues la variable agrupa a todos los que presentaron pero no fueron seleccionados, los valores N y C son aspirantes sin puntajes registrados. Al eliminarlos perderíamos el 90.0\,\% de las 873{,}895 que teníamos y la distribución se sesgaría a valores altos al contemplar únicamente a los S (aceptados) que cuentan con una media de 29 puntos por encima de la general.
 
 \subsection{Procedimiento de cálculo}
 Los puntajes tanto de 2026 como los puntajes históricos se convierten en histogramas con 1 bin por acierto y al dividir entre el total de observaciones se obtienen distribuciones de probabilidad (Q y P), sumando una constante de suavizado $\varepsilon = 10^{-9}$ para evitar $\log(0)$ en bins sin observaciones.
@@ -105,7 +105,7 @@ Los datos históricos 2021--2025 cuentan con distribuciones similares, valores d
 \end{figure}
 
 \subsection{Divergencia global y contraste histórico}
-La Divergencia de 2026 alcanza los 0.339 nats superando la variación histórica año tras año entre $\approx 80$ a $\approx 160\times$ (Figura~\ref{fig:kl}). De igual manera, el estadístico D alcanza 0.293 y el factor en contraste se encuentra entre $\approx 10$ y $\approx 30\times$ (Tabla~\ref{tab:global}).
+La Divergencia de 2026 alcanza los 0.339 nats superando la variación histórica año tras año entre $\approx 80$ a $\approx 160\times$ (Figura~\ref{fig:kl}). De igual manera, el estadístico D alcanza 0.293 y el factor en contraste se encuentra entre $\approx 9$ y $\approx 31\times$ (Tabla~\ref{tab:global}).
 
 \begin{table}[ht]
     \centering
@@ -115,7 +115,7 @@ La Divergencia de 2026 alcanza los 0.339 nats superando la variación histórica
         Métrica & 2026 vs.\ histórico & Rango año-a-año & Factor \\
         \midrule
         KL (nats)      & 0.339 & 0.002--0.004 & $\sim$80--160$\times$ \\
-        KS ($D$)       & 0.293 & 0.009--0.031 & $\sim$10--30$\times$ \\
+        KS ($D$)       & 0.293 & 0.009--0.031 & $\sim$9--31$\times$ \\
         \bottomrule
     \end{tabular}
     \label{tab:global}
@@ -129,7 +129,7 @@ La Divergencia de 2026 alcanza los 0.339 nats superando la variación histórica
 \end{figure}
 
 \subsection{Análisis por área}
-La estadística descriptiva desglosada por área muestra un incremento de la mediana entre 18 y 21 puntos, contando con la mayor diferencia el área de Biología, Química y Áreas de la salud (Figura~\ref{fig:areas}). Tanto la divergencia KL como la prueba de KS rankean las áreas en el mismo orden: Ciencias Sociales $\rightarrow$ Biología / Química / Áreas de la salud $\rightarrow$ Física / Matemáticas / Ingeniería $\rightarrow$ Humanidades / Artes. El área de Ciencias Sociales (la más alta de las áreas en ambas métricas) alcanza valores de 0.444 nats y un estadístico D de 0.324 (Tabla~\ref{tab:areas}).
+La estadística descriptiva desglosada por área muestra un incremento de la mediana entre 12 y 21 puntos, contando con la mayor diferencia el área de Biología, Química y Áreas de la salud (Figura~\ref{fig:areas}). Tanto la divergencia KL como la prueba de KS rankean las áreas en el mismo orden: Ciencias Sociales $\rightarrow$ Biología / Química / Áreas de la salud $\rightarrow$ Física / Matemáticas / Ingeniería $\rightarrow$ Humanidades / Artes. El área de Ciencias Sociales (la más alta de las áreas en ambas métricas) alcanza valores de 0.444 nats y un estadístico D de 0.324 (Tabla~\ref{tab:areas}).
 
 \begin{table}[ht]
     \centering
@@ -141,7 +141,7 @@ La estadística descriptiva desglosada por área muestra un incremento de la med
         Ciencias Sociales & 0.444 & 0.324 & 52.0 & 72.0 \\
         Biología / Química / Áreas de la salud & 0.389 & 0.307 & 52.0 & 73.0 \\
         Física / Matemáticas / Ingeniería & 0.289 & 0.267 & 53.0 & 71.0 \\
-        Humanidades / Artes & 0.207 & 0.207 & 53.0 & 71.0 \\
+        Humanidades / Artes & 0.207 & 0.207 & 51.0 & 63.0 \\
         \bottomrule
     \end{tabular}
     \label{tab:areas}

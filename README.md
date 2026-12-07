@@ -11,7 +11,7 @@ In 2026 UNAM ran its undergraduate admission exam **online for the first time**,
 
 | Key result | Value |
 |---|---|
-| Valid scores analyzed | **874,022** (2021–2026, from 1,027,716 raw rows) |
+| Valid scores analyzed | **873,895** (2021–2026, from 1,027,716 raw rows) |
 | KL divergence, 2026 vs. 2021–2025 | **0.339 nats** (normal year-to-year range: 0.002–0.004) |
 | Kolmogorov–Smirnov statistic D | **0.293** (normal range: 0.009–0.031) |
 | Change in median score | **52 → 71** correct answers (+19) |
@@ -87,7 +87,7 @@ En 2026 la UNAM aplicó por primera vez su examen de admisión a licenciatura en
 - El cambio no es un desplazamiento uniforme: la parte baja-media de la distribución se mantiene casi idéntica al histórico, mientras emerge una **segunda población** en los puntajes altos. La mediana pasó de 52 a 71 aciertos.
 - El patrón es consistente en las cuatro áreas de conocimiento, con mayor magnitud en Ciencias Sociales.
 
-**Método.** Se analizaron 874,022 puntajes válidos (2021–2026). Se compararon las distribuciones con divergencia KL y prueba KS, usando el estadístico D como tamaño de efecto, porque con una muestra tan grande el p-valor se vuelve cero ante casi cualquier diferencia.
+**Método.** Se analizaron 873,895 puntajes válidos (2021–2026). Se compararon las distribuciones con divergencia KL y prueba KS, usando el estadístico D como tamaño de efecto, porque con una muestra tan grande el p-valor se vuelve cero ante casi cualquier diferencia.
 
 **Limitaciones.** Datos de terceros obtenidos por web-scraping; las pruebas detectan la anomalía y su forma, pero no su causa; el análisis es por área y no por carrera-plantel; no incluye el examen presencial de control.
 

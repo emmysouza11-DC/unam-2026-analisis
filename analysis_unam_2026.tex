@@ -63,7 +63,7 @@ The Kolmogorov--Smirnov test measures the maximum vertical distance between two 
 The data come from the GitHub repository ``ResultadosUNAM---data'', which was built by web-scraping the public results pages of UNAM's Dirección General de Administración Escolar (DGAE) for the 4 knowledge areas, years 2021 to 2026. The database has 1{,}027{,}716 rows and 7 columns. These include, as a quantitative variable, the number of correct answers (range 0 to 120); and as qualitative variables, the application number (unique identifier), the admission status (S, N, C, null), the area (categorical, coded 1 to 4), the degree program and the campus. The year variable (2021 to 2026) is classified as a temporal grouping variable.
 
 \subsection{Cleaning and inclusion criteria}
-The first step is counting null values: there are 153{,}694 nulls in ``aciertos'' (correct answers) and 789{,}555 in ``acreditado'' (admission status). Null values in the ``aciertos'' variable, which correspond to people who did not take the exam, are removed, as are values equal to 0 due to other causes; this leaves a total of 874{,}022 rows. Nulls in the ``acreditado'' variable are neither removed nor imputed, because the variable groups everyone who took the exam but was not selected; the N and C values are applicants with no recorded scores. Removing them would lose 90.0\,\% of the 874{,}022 rows, and the distribution would be biased toward high values by including only the S (admitted) applicants, whose mean is 29 points above the overall mean.
+The first step is counting null values: there are 153{,}694 nulls in ``aciertos'' (correct answers) and 789{,}555 in ``acreditado'' (admission status). Null values in the ``aciertos'' variable, which correspond to people who did not take the exam, are removed, as are values equal to 0 due to other causes; this leaves a total of 873{,}895 rows. Nulls in the ``acreditado'' variable are neither removed nor imputed, because the variable groups everyone who took the exam but was not selected; the N and C values are applicants with no recorded scores. Removing them would lose 90.0\,\% of the 873{,}895 rows, and the distribution would be biased toward high values by including only the S (admitted) applicants, whose mean is 29 points above the overall mean.
 
 \subsection{Computation procedure}
 Both the 2026 scores and the historical scores are converted into histograms with 1 bin per correct answer, and dividing by the total number of observations yields probability distributions (Q and P); a smoothing constant $\varepsilon = 10^{-9}$ is added to avoid $\log(0)$ in bins with no observations.
@@ -105,7 +105,7 @@ The 2021--2025 historical data have similar distributions, with stable mean, med
 \end{figure}
 
 \subsection{Overall divergence and historical contrast}
-The 2026 divergence reaches 0.339 nats, exceeding the year-to-year historical variation by a factor of $\approx 80$ to $\approx 160\times$ (Figure~\ref{fig:kl}). Likewise, the D statistic reaches 0.293, and the contrast factor lies between $\approx 10$ and $\approx 30\times$ (Table~\ref{tab:global}).
+The 2026 divergence reaches 0.339 nats, exceeding the year-to-year historical variation by a factor of $\approx 80$ to $\approx 160\times$ (Figure~\ref{fig:kl}). Likewise, the D statistic reaches 0.293, and the contrast factor lies between $\approx 9$ and $\approx 31\times$ (Table~\ref{tab:global}).
 
 \begin{table}[ht]
     \centering
@@ -115,7 +115,7 @@ The 2026 divergence reaches 0.339 nats, exceeding the year-to-year historical va
         Metric & 2026 vs.\ historical & Year-to-year range & Factor \\
         \midrule
         KL (nats)      & 0.339 & 0.002--0.004 & $\sim$80--160$\times$ \\
-        KS ($D$)       & 0.293 & 0.009--0.031 & $\sim$10--30$\times$ \\
+        KS ($D$)       & 0.293 & 0.009--0.031 & $\sim$9--31$\times$ \\
         \bottomrule
     \end{tabular}
     \label{tab:global}
@@ -129,7 +129,7 @@ The 2026 divergence reaches 0.339 nats, exceeding the year-to-year historical va
 \end{figure}
 
 \subsection{Analysis by area}
-The descriptive statistics broken down by area show a median increase of between 18 and 21 points, with the largest difference in the Biology, Chemistry and Health Sciences area (Figure~\ref{fig:areas}). Both the KL divergence and the KS test rank the areas in the same order: Social Sciences $\rightarrow$ Biology / Chemistry / Health Sciences $\rightarrow$ Physics / Mathematics / Engineering $\rightarrow$ Humanities / Arts. The Social Sciences area (the highest of the areas on both metrics) reaches 0.444 nats and a D statistic of 0.324 (Table~\ref{tab:areas}).
+The descriptive statistics broken down by area show a median increase of between 12 and 21 points, with the largest difference in the Biology, Chemistry and Health Sciences area (Figure~\ref{fig:areas}). Both the KL divergence and the KS test rank the areas in the same order: Social Sciences $\rightarrow$ Biology / Chemistry / Health Sciences $\rightarrow$ Physics / Mathematics / Engineering $\rightarrow$ Humanities / Arts. The Social Sciences area (the highest of the areas on both metrics) reaches 0.444 nats and a D statistic of 0.324 (Table~\ref{tab:areas}).
 
 \begin{table}[ht]
     \centering
@@ -141,7 +141,7 @@ The descriptive statistics broken down by area show a median increase of between
         Social Sciences & 0.444 & 0.324 & 52.0 & 72.0 \\
         Biology / Chemistry / Health Sciences & 0.389 & 0.307 & 52.0 & 73.0 \\
         Physics / Mathematics / Engineering & 0.289 & 0.267 & 53.0 & 71.0 \\
-        Humanities / Arts & 0.207 & 0.207 & 53.0 & 71.0 \\
+        Humanities / Arts & 0.207 & 0.207 & 51.0 & 63.0 \\
         \bottomrule
     \end{tabular}
     \label{tab:areas}
